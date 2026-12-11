@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- Default OG card: southwestern dusk sky, arc headline, mesa silhouette.
+       Per-article heroes replace this when frontmatter supplies one. -->
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="110%" r="130%">
+      <stop offset="0%" stop-color="#b3541e"/>
+      <stop offset="45%" stop-color="#4a2a3c"/>
+      <stop offset="100%" stop-color="#2c1a2e"/>
+    </radialGradient>
+    <path id="arc" d="M 90,330 Q 600,40 1110,330" fill="none"/>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <circle cx="180" cy="110" r="2" fill="#e8d5b5" opacity="0.7"/>
+  <circle cx="420" cy="70" r="2.5" fill="#e8d5b5" opacity="0.6"/>
+  <circle cx="760" cy="95" r="2" fill="#e8d5b5" opacity="0.7"/>
+  <circle cx="990" cy="140" r="2.5" fill="#e8d5b5" opacity="0.6"/>
+  <circle cx="1080" cy="60" r="2" fill="#e8d5b5" opacity="0.5"/>
+
+  <!-- mesas -->
+  <path d="M0,630 L0,470 L90,470 L110,430 L230,430 L250,480 L370,480 L400,445
+           L540,445 L560,490 L720,490 L745,450 L880,450 L900,478 L1030,478
+           L1050,460 L1200,460 L1200,630 Z" fill="#1f121f" opacity="0.9"/>
+
+  <text font-family="Georgia, serif" font-size="118" font-weight="bold"
+        fill="#e8d5b5" letter-spacing="12">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">ALECF.ME</textPath>
+  </text>
+  <text x="600" y="420" font-family="Georgia, serif" font-size="34" font-style="italic"
+        fill="#4a919e" text-anchor="middle" letter-spacing="4">a personal magazine</text>
+</svg>
