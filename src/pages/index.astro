@@ -2,14 +2,57 @@
 import { getCollection } from 'astro:content';
 import Article from '../layouts/Article.astro';
 
-const allArticles = await getCollection('articles', ({ data }) => import.meta.env.PROD ? data.published : true);
-const articles = allArticles.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const SITE = Astro.site ?? new URL('https://www.alecf.me');
+const tagline = 'Writing on movies, media, and whatever else sticks.';
+const SITE_TITLE = 'alecf.me';
+const SITE_DESC =
+  'The personal magazine of Alec Fredericks — essays and notes on movies, media, and whatever else sticks.';
+const FEED_ID = 'alecf.me';
+
+const allArticles = (await getCollection('articles', ({ data }) =>
+  import.meta.env.PROD ? data.published : true
+)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Group by category, keep category's newest article first (sort key).
+const groups = new Map();
+for (const a of allArticles) {
+  const g = groups.get(a.data.category) ?? [];
+  g.push(a);
+  groups.set(a.data.category, g);
+}
+const categoryOrder = [...groups.entries()]
+  .map(([cat, arts]) => ({ cat, newest: Math.max(...arts.map(x => x.data.date.valueOf())) }))
+  .sort((a, b) => b.newest - a.newest);
 ---
-<Article title="alecf.me">
-  <h1>alecf.me</h1>
-  <ul>
-    {articles.map((a) => (
-      <li><a href={`/articles/${a.data.slug}/`}>{a.data.title}</a> — {a.data.category}</li>
-    ))}
-  </ul>
+<Article
+  title={SITE_TITLE}
+  description={SITE_DESC}
+  og={{ url: new URL('/', SITE).href, type: 'website' }}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_TITLE,
+    url: SITE.href,
+    description: SITE_DESC,
+  }}
+>
+  <p class="idx-intro">{tagline}</p>
+  {categoryOrder.map(({ cat }) => (
+    <section class="cat-group">
+      <div class="cat-head">
+        <h2>{cat}</h2>
+        <span class="count">{groups.get(cat).length}</span>
+      </div>
+      <ul class="idx-list">
+        {groups.get(cat).map((a) => (
+          <li>
+            <a class="post-link" href={`/articles/${a.data.slug}/`}>{a.data.title}</a>
+            <span class="idx-date">
+              {a.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Article>

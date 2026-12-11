@@ -1,22 +1,70 @@
 ---
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
+  /** Full SEO/OG data — only article pages supply it. */
+  og?: {
+    url: string;
+    type: 'website' | 'article';
+    image?: string;        // absolute URL or undefined for the default card
+    publishedTime?: string;
+    modifiedTime?: string;
+    tags?: string[];
+  };
+  jsonLd?: Record<string, unknown>;   // caller-built schema.org object
 }
-const { title, description } = Astro.props;
+const { title, description, og, jsonLd } = Astro.props;
+
+const SITE = Astro.site ?? new URL('https://www.alecf.me');
+const defaultOgImage = new URL('/og-card.png', SITE).href;
+const ogImage = og?.image ? new URL(og.image, SITE).href : defaultOgImage;
+const pageTitle = title === 'alecf.me' ? title : `${title} — alecf.me`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={og?.url ?? Astro.url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="alecf.me" href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="alecf.me" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={og?.type ?? 'website'} />
+    <meta property="og:url" content={og?.url ?? Astro.url.href} />
+    <meta property="og:image" content={ogImage} />
+    {og?.type === 'article' && og.publishedTime &&
+      <meta property="article:published_time" content={og.publishedTime} />}
+    {og?.type === 'article' && og.modifiedTime &&
+      <meta property="article:modified_time" content={og.modifiedTime} />}
+    {og?.type === 'article' && (og.tags ?? []).map(t => <meta property="article:tag" content={t} />)}
+
+    <!-- Twitter/X card (works for Mastodon share unfurls too) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- JSON-LD -->
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <main>
+    <header class="site-head">
+      <a href="/"><h1 class="mast">alecf.me</h1></a>
+      <span class="tag">the personal magazine of Alec Fredericks</span>
+    </header>
+    <main class="page">
       <slot />
     </main>
+    <footer class="site-foot">
+      © {new Date().getFullYear()} Alec Fredericks · <a href="/rss.xml" style="color:inherit">RSS</a>
+    </footer>
   </body>
 </html>
