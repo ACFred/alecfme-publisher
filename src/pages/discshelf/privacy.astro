@@ -1,0 +1,121 @@
+---
+import Article from '../../layouts/Article.astro';
+
+const SITE = Astro.site ?? new URL('https://www.alecf.me');
+const url = new URL('/discshelf/privacy/', SITE).href;
+const description =
+  'Privacy policy for DiscShelf PMC — the DiscShelf Blu-ray collection app. Your collection stays on your device.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'DiscShelf Privacy Policy',
+  url,
+  description,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+};
+---
+<Article title="DiscShelf Privacy Policy" description={description} og={{ url, type: 'website' }} jsonLd={jsonLd}>
+  <article>
+    <p class="kicker">discshelf</p>
+    <h2 class="post-title">DiscShelf Privacy Policy</h2>
+    <p class="post-meta">Effective December 31, 2026</p>
+
+    <div class="post-body">
+      <p>
+        DiscShelf PMC ("DiscShelf", "the app") is a personal Blu-ray and disc
+        collection catalogue for iPhone. This policy describes what information
+        the app handles and where it goes. In short: <strong>your collection
+        lives on your device, and no one — including us — can see it.</strong>
+      </p>
+
+      <h2>What DiscShelf stores on your device</h2>
+      <p>
+        Everything you enter into DiscShelf is stored locally in the app's own
+        database on your device:
+      </p>
+      <ul>
+        <li>Disc details — title, UPC, format, edition, notes, year, studio, director, genre, cast, country, language, runtime, rating, plot, and any other metadata you add or that is looked up.</li>
+        <li>Cover art — including photos you take or choose from your photo library.</li>
+        <li>Collection state — watched flags, box-set groupings, and the dates you added discs.</li>
+        <li>Your API keys for the metadata services you use (see below), stored in the iOS Keychain.</li>
+      </ul>
+      <p>
+        This data is not uploaded to us, is not shared with anyone, and is not
+        used for advertising or analytics. DiscShelf has no account system and
+        no server of its own.
+      </p>
+
+      <h2>Metadata lookups</h2>
+      <p>
+        When you add a disc, DiscShelf looks up information about it from
+        third-party services. To do that it sends a request containing the
+        barcode (UPC) or the title you entered, along with your own API key for
+        that service where one is required. The services are:
+      </p>
+      <ul>
+        <li><strong>TMDB</strong> (The Movie Database) — titles, cast, crew, cover art, and other film metadata.</li>
+        <li><strong>UPCMDB</strong> — product information by barcode.</li>
+        <li><strong>UPCitemdb</strong> — product information by barcode.</li>
+        <li><strong>Open Products Facts</strong> — product information by barcode.</li>
+        <li><strong>YouTube</strong> — when you choose to play a trailer, the trailer is loaded inside the app; the connection is subject to Google's own privacy policy.</li>
+      </ul>
+      <p>
+        Those requests are subject to the privacy policies of the respective
+        services. DiscShelf does not send them anything about your collection
+        beyond the specific identifier being looked up. Your API keys are stored
+        only in your device's Keychain and are sent only to the service they
+        belong to.
+      </p>
+
+      <h2>Camera and photos</h2>
+      <p>
+        DiscShelf uses the camera to scan barcodes on disc cases and, if you
+        choose, to photograph a cover. It can also read a photo you pick from
+        your library to use as cover art. Photos are stored in the app's own
+        storage on your device; nothing is uploaded anywhere else by DiscShelf.
+      </p>
+
+      <h2>Motion data</h2>
+      <p>
+        On a disc's detail screen, DiscShelf reads the device's tilt to produce a
+        subtle parallax effect on the cover art. This is used only in the moment
+        and is not stored or transmitted.
+      </p>
+
+      <h2>What DiscShelf does not do</h2>
+      <ul>
+        <li>No analytics, crash reporting, or telemetry services.</li>
+        <li>No advertising and no tracking across apps or websites.</li>
+        <li>No accounts, no cloud storage, and no server we operate.</li>
+        <li>No sale or sharing of personal information to third parties.</li>
+      </ul>
+
+      <h2>Backups you make</h2>
+      <p>
+        If you export a backup or CSV of your collection from Settings, that
+        file is created on your device and goes only where you send it. The same
+        applies to your collection data if you include it in your device's own
+        backups.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        DiscShelf is not directed at children under 13 and does not knowingly
+        collect any personal information from them.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If this policy changes, the updated version will be posted on this page
+        with a new effective date.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about privacy and DiscShelf can be sent to
+        <a href="mailto:alec_c3d@protonmail.com">alec_c3d@protonmail.com</a>.
+      </p>
+    </div>
+  </article>
+</Article>
