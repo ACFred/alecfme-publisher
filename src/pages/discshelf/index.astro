@@ -1,0 +1,228 @@
+---
+import Article from '../../layouts/Article.astro';
+
+const SITE = Astro.site ?? new URL('https://www.alecf.me');
+const url = new URL('/discshelf/', SITE).href;
+const description =
+  'DiscShelf — a Blu-ray collection catalogue for iPhone. Scan a barcode, get the metadata, pick your poster, and browse your shelves as a poster wall. Your collection stays on your device.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DiscShelf',
+  url,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'iOS',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Person', name: 'Alec Fredericks' },
+};
+---
+<Article title="DiscShelf" description={description} og={{ url, type: 'website', image: '/discshelf/icon.png' }} jsonLd={jsonLd}>
+  <div class="ds">
+    <header class="ds-hero">
+      <img class="ds-icon" src="/discshelf/icon.png" alt="DiscShelf icon" width="96" height="96" />
+      <div>
+        <p class="kicker">discshelf</p>
+        <h2 class="ds-title">DiscShelf</h2>
+        <p class="ds-lede">
+          A Blu-ray collection catalogue for your phone. Scan the barcode, get
+          the metadata, choose your poster art, and browse your shelves as a
+          poster wall. Everything stays on your device.
+        </p>
+        <p class="ds-meta">Free · iPhone · iOS 27 or later</p>
+      </div>
+    </header>
+
+    <section class="ds-section" id="getting-started">
+      <h3 class="ds-h">Getting started</h3>
+      <p>
+        DiscShelf looks up disc details using your own free API keys — one from
+        UPCMDB and one from TMDB. Each takes about a minute to get and costs
+        nothing. The app walks you through them on first launch.
+      </p>
+      <ol class="ds-steps">
+        <li>
+          <strong>Install DiscShelf and open it.</strong> The first screen asks
+          for two keys.
+        </li>
+        <li>
+          <strong>Get a UPCMDB key.</strong>
+          <a href="https://upcmdb.com/signup">Sign up</a> for a free developer
+          account, copy your API key, and paste it into the UPCMDB field.
+        </li>
+        <li>
+          <strong>Get a TMDB key.</strong>
+          <a href="https://www.themoviedb.org/settings/api">Register at
+          themoviedb.org</a>, request an API key, and paste the v3 key into the
+          TMDB field.
+        </li>
+        <li>
+          <strong>Tap Start Cataloging.</strong> Both fields check themselves
+          against the service and show a green check when the key is accepted.
+        </li>
+      </ol>
+      <p class="ds-note">
+        Keys are stored in your iPhone's Keychain and are sent only to the
+        service they belong to. You can change them any time in
+        <em>Settings → API Keys</em>. UPCitemdb is consulted as a keyless
+        backup lookup — nothing to sign up for.
+      </p>
+    </section>
+
+    <section class="ds-section ds-split">
+      <div>
+        <h3 class="ds-h">Scan and add</h3>
+        <p>
+          Point the camera at a barcode to scan — one disc at a time, or in a
+          batch for a whole shopping bag. No barcode (Steelbooks, box sets)?
+          Type the UPC by hand, or search a title online instead.
+        </p>
+        <p>
+          DiscShelf pulls the title, year, director, studio, cast, genres,
+          country, language, runtime, rating, and cover art into an edit form
+          you can adjust before saving.
+        </p>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/detail.jpg" alt="DiscShelf detail screen showing Dracula" loading="lazy" width="322" height="700" />
+        <figcaption>Disc detail, with watched and trailer badges.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split ds-reverse">
+      <div>
+        <h3 class="ds-h">Poster art selection</h3>
+        <p>
+          TMDB keeps a gallery of alternate posters for most films and series.
+          Long-press the cover in Edit to browse them and tap
+          <em>Use This Poster</em>. If TMDB has nothing, DiscShelf offers the
+          camera or your photo library instead.
+        </p>
+        <p>
+          A pale red outline marks discs that still need art, so nothing stays
+          blank by accident.
+        </p>
+        <figure class="ds-video">
+          <video controls muted playsinline preload="none"
+                 poster="/discshelf/video-poster.jpg"
+                 width="886" height="1920">
+            <source src="/discshelf/poster-selection.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Choosing poster art (21 seconds, silent).</figcaption>
+        </figure>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/posters-scanners.jpg" alt="Poster gallery for Scanners" loading="lazy" width="900" height="416" class="ds-landscape" />
+        <img src="/discshelf/posters-akira.jpg" alt="Poster gallery for Akira" loading="lazy" width="900" height="416" class="ds-landscape" />
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split">
+      <div>
+        <h3 class="ds-h">Your collection, your way</h3>
+        <p>
+          Three ways to look at the shelf: a list, a poster wall, and a
+          timeline by date added.
+        </p>
+        <p>
+          Sort by title, format, or recently added. Group by genre, rating,
+          director, studio, country, language, box sets, or watched. Long-press
+          a group heading to show just that group, type in the search bar at
+          the bottom, or roll the dice to pick something to watch.
+        </p>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/posterview.jpg" alt="Poster wall view of a collection" loading="lazy" width="322" height="700" />
+        <figcaption>Poster wall.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split ds-reverse">
+      <div>
+        <h3 class="ds-h">The disc&rsquo;s card</h3>
+        <p>
+          The detail screen shows the poster over a blurred backdrop that
+          shifts with the tilt of your phone, a binoculars badge to mark a film
+          watched, and a clapperboard badge to play its trailer in the app —
+          for movies and TV seasons alike.
+        </p>
+        <p>
+          TV season discs get the season number added to the displayed title
+          and, where available, the episode list with names, air dates, and
+          stills. Box sets are a parent disc with numbered children that
+          inherit the set&rsquo;s edition.
+        </p>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/collection.jpg" alt="Collection list view" loading="lazy" width="323" height="700" />
+        <figcaption>List view.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split">
+      <div>
+        <h3 class="ds-h">Statistics</h3>
+        <p>
+          Titles, discs, box sets, movies versus TV, watched percentage, top
+          genres, a by-decade chart, format split, and your most-collected
+          studio and director — all computed from your own collection.
+        </p>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/statistics.jpg" alt="Statistics screen" loading="lazy" width="322" height="700" />
+        <figcaption>Statistics.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section">
+      <h3 class="ds-h">Your data stays yours</h3>
+      <p>
+        The whole collection lives in a local database on your iPhone. No
+        account, no server, no analytics, no ads. Settings can export a JSON
+        backup (which restores without duplicating discs you already have) or
+        a CSV for spreadsheets. If DiscShelf saves you time, there&rsquo;s a
+        <a href="https://ko-fi.com/discshelfpmc">Support DiscShelf</a> link in
+        Settings.
+      </p>
+      <p class="ds-links">
+        <a href="/discshelf/privacy/">Privacy policy</a> ·
+        <a href="/discshelf/support/">Support</a> ·
+        <a href="https://ko-fi.com/discshelfpmc">Ko-fi</a>
+      </p>
+    </section>
+  </div>
+</Article>
+
+<style>
+  .ds { max-width: 760px; margin: 0 auto; }
+  .ds-hero { display: flex; gap: 1.2rem; align-items: flex-start; margin: 0 0 2.4rem; }
+  .ds-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.25); flex: none; }
+  .ds-title { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .3rem; }
+  .ds-lede { font-size: 1.1rem; margin: 0 0 .5rem; max-width: 52ch; }
+  .ds-meta { font-size: .85rem; color: var(--ink-soft); letter-spacing: .05em; margin: 0; }
+  .ds-section { margin: 0 0 3.2rem; }
+  .ds-h { font-size: 1.45rem; line-height: 1.25; margin: 0 0 .6rem; color: var(--dusk); }
+  .ds p { margin: 0 0 1rem; }
+  .ds-steps { margin: 0 0 1rem; padding-left: 1.3rem; }
+  .ds-steps li { margin-bottom: .55rem; }
+  .ds-steps a { color: var(--turquoise); }
+  .ds-note { font-size: .92rem; color: var(--ink-soft); }
+  .ds-split { display: flex; gap: 1.8rem; align-items: center; }
+  .ds-split > div { flex: 1 1 0; min-width: 0; }
+  .ds-split.ds-reverse { flex-direction: row-reverse; }
+  .ds-phone { flex: none; width: 240px; margin: 0; text-align: center; }
+  .ds-phone img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.22); border: 1px solid rgba(0,0,0,.08); }
+  .ds-phone img.ds-landscape { border-radius: 8px; margin-bottom: .7rem; }
+  .ds-phone figcaption { font-size: .78rem; color: var(--ink-soft); margin-top: .4rem; }
+  .ds-video { margin: 1.2rem 0 0; max-width: 220px; }
+  .ds-video video { width: 100%; height: auto; border-radius: 10px; display: block; background: #000; }
+  .ds-video figcaption { font-size: .78rem; color: var(--ink-soft); margin-top: .35rem; }
+  .ds-links { margin-top: .2rem; }
+  .ds-links a { color: var(--turquoise); }
+  @media (max-width: 640px) {
+    .ds-hero { flex-direction: column; }
+    .ds-split, .ds-split.ds-reverse { flex-direction: column; align-items: flex-start; }
+    .ds-phone { width: min(260px, 68vw); align-self: center; }
+  }
+</style>
