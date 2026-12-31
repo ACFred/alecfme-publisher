@@ -212,3 +212,28 @@ main.page {
   .site-head { padding: 1.6rem 1rem 1.3rem; }
   main.page { padding-top: 1.8rem; }
 }
+
+/* --- block styles from pubtool (:::lead, :::small, :::caption, :::pull-quote) --- */
+.sb-lead { font-size: 1.35rem; line-height: 1.55; margin: 0 0 1.8rem; }
+.sb-lead p { margin: 0 0 0.8rem; }
+.sb-small { font-size: 0.88rem; color: var(--ink-soft); }
+.sb-small p { margin: 0 0 0.5rem; }
+.sb-caption {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+  border-left: 2px solid var(--sand);
+  padding: 0.2rem 0 0.2rem 0.8rem;
+}
+.sb-caption p { margin: 0; }
+.sb-pull-quote {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--dusk);
+  border-left: 4px solid var(--terracotta);
+  padding: 0.4rem 0 0.4rem 1.1rem;
+  margin: 1.8rem 0;
+}
+.sb-pull-quote p { margin: 0 0 0.5rem; }
+.sb-pull-quote p:last-child { margin: 0; }
