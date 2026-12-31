@@ -1,0 +1,86 @@
+---
+import Article from '../../layouts/Article.astro';
+
+const SITE = Astro.site ?? new URL('https://www.alecf.me');
+const url = new URL('/discshelf/support/', SITE).href;
+const description =
+  'Support for DiscShelf PMC — the DiscShelf Blu-ray collection app. Get help, report a problem, or ask a question.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'DiscShelf Support',
+  url,
+  description,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+};
+---
+<Article title="DiscShelf Support" description={description} og={{ url, type: 'website' }} jsonLd={jsonLd}>
+  <article>
+    <p class="kicker">discshelf</p>
+    <h2 class="post-title">DiscShelf Support</h2>
+    <p class="post-meta">Help, feedback, and bug reports</p>
+
+    <div class="post-body">
+      <p>
+        DiscShelf PMC is a personal Blu-ray and disc collection catalogue for
+        iPhone. If something isn't working, or you have a question or a
+        suggestion, here's where to go.
+      </p>
+
+      <h2>Contact support</h2>
+      <p>
+        Email <a href="mailto:alec_c3d@protonmail.com">alec_c3d@protonmail.com</a>
+        with a description of the problem. If you can, include:
+      </p>
+      <ul>
+        <li>What you were doing when the problem happened.</li>
+        <li>The disc title or UPC involved, if it's specific to one disc.</li>
+        <li>Your iPhone model and iOS version.</li>
+        <li>A screenshot, if the problem is visible on screen.</li>
+      </ul>
+      <p>
+        Support is provided on a best-effort basis by the developer, Alec
+        Fredericks.
+      </p>
+
+      <h2>Common questions</h2>
+
+      <h3>Where do I get the API keys?</h3>
+      <p>
+        DiscShelf uses your own free API keys for TMDB and UPCMDB to look up
+        disc metadata. The app's onboarding flow walks you through getting
+        them; you can also update them later in Settings. Keys are stored in
+        your device's Keychain and are never sent anywhere except the service
+        they belong to.
+      </p>
+
+      <h3>A disc didn't scan or wasn't found</h3>
+      <p>
+        Steelbook and other variants sometimes have no barcode, and barcodes
+        that aren't in a lookup database will come back empty. You can add a
+        disc manually and fill in the details yourself; long-press a disc's
+        cover area in Edit to attach a photo from your library or camera if the
+        lookup didn't find a poster.
+      </p>
+
+      <h3>Where is my collection stored?</h3>
+      <p>
+        Entirely on your device. DiscShelf has no account system and no server.
+        Settings has options to back up your collection to a file and to export
+        it as CSV.
+      </p>
+
+      <h3>Is my data private?</h3>
+      <p>
+        Yes — see the <a href="/discshelf/privacy/">DiscShelf privacy policy</a>.
+      </p>
+
+      <h2>Feature requests</h2>
+      <p>
+        Suggestions are welcome at the same address. Tell me what you'd like to
+        do with DiscShelf that you can't do today.
+      </p>
+    </div>
+  </article>
+</Article>
