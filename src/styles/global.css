@@ -95,6 +95,31 @@ main.page {
 .post-meta .dot::before { content: " · "; color: var(--terracotta); }
 
 .post-body { font-size: 1.12rem; }
+
+/* hero image + standfirst excerpt */
+.post-hero { margin: 0 0 1.8rem; }
+.post-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+}
+.post-excerpt {
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0 0 1.8rem;
+}
+
+/* figures inside markdown bodies (images with captions) */
+.post-body figure { margin: 1.6rem 0; }
+.post-body figcaption {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 0.5rem;
+  letter-spacing: 0.03em;
+}
 .post-body p { margin: 0 0 1.1rem; }
 .post-body h2, .post-body h3 {
   line-height: 1.25;

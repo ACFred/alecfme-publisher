@@ -56,7 +56,12 @@ const jsonLd = {
       {d.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       {d.tags.length > 0 && <span class="dot">{d.tags.join(', ')}</span>}
     </p>
-    {d.excerpt && <p><em>{d.excerpt}</em></p>}
+    {d.hero && (
+      <figure class="post-hero">
+        <img src={d.hero} alt="" />
+      </figure>
+    )}
+    {d.excerpt && <p class="post-excerpt"><em>{d.excerpt}</em></p>}
     <div class="post-body">
       <Content />
     </div>
