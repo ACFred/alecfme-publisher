@@ -148,15 +148,74 @@ const jsonLd = {
           for movies and TV seasons alike.
         </p>
         <p>
-          TV season discs get the season number added to the displayed title
-          and, where available, the episode list with names, air dates, and
-          stills. Box sets are a parent disc with numbered children that
-          inherit the set&rsquo;s edition.
+          Below the poster: year, director, studio, genre, edition, format,
+          and the rest of the metadata, all editable from the same screen.
         </p>
       </div>
       <figure class="ds-phone">
         <img src="/discshelf/detail-card.jpg" alt="DiscShelf detail screen for Dark Waters" loading="lazy" width="322" height="700" />
         <figcaption>Disc detail, with watched and trailer badges.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split">
+      <div>
+        <h3 class="ds-h">TV seasons, episodes included</h3>
+        <p>
+          Add a TV season disc the same way as a film — scan or search — and
+          mark it as a TV season, with its season number. DiscShelf appends
+          the season to the displayed title (<em>Arcane: Season 1</em>) while
+          keeping the stored title clean, and puts the season number under
+          the poster.
+        </p>
+        <p>
+          The episode list is fetched automatically from TMDB: episode
+          numbers, names, air dates, and stills, in order, right on the
+          disc&rsquo;s page. Episodes belong to their disc, so a box set of
+          seasons can carry every season&rsquo;s episodes separately.
+        </p>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/tv-season.jpg" alt="DiscShelf detail screen for Arcane, Season 1" loading="lazy" width="322" height="700" />
+        <figcaption>Arcane: Season 1, with the season appended to the title.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ds-section ds-split ds-reverse">
+      <div>
+        <h3 class="ds-h">Collections and box sets</h3>
+        <p>
+          A <em>set</em> is a parent disc with child discs under it:
+          <em>Solid Metal Nightmares: The Films of Shinya Tsukamoto</em> is
+          one set of 4 discs holding 8 films. Children are numbered in order
+          (1, 1, 2, 2, 3, 3, 4, 4), indented under their parent in the
+          collection, and listed on the parent&rsquo;s page with their
+          posters.
+        </p>
+        <p>
+          Children inherit the set&rsquo;s edition — set it once and every
+          disc in the box follows, and later edits to the set&rsquo;s edition
+          propagate automatically. On the parent&rsquo;s detail screen, the
+          <em>•••</em> menu offers <em>Add Disc to Set</em>, and the number
+          for a new child is one more than the highest already in the set.
+        </p>
+        <p>
+          Group the whole collection by <em>Box Sets</em> to see only your
+          sets, or filter to a single set to browse it on its own.
+        </p>
+        <figure class="ds-video">
+          <video controls muted playsinline preload="none"
+                 poster="/discshelf/collection-video-poster.jpg"
+                 width="886" height="1920">
+            <source src="/discshelf/collection-set.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Adding a disc to a set (23 seconds, silent).</figcaption>
+        </figure>
+      </div>
+      <figure class="ds-phone">
+        <img src="/discshelf/collection-set.jpg" alt="DiscShelf detail screen for Solid Metal Nightmares box set" loading="lazy" width="322" height="700" />
+        <img src="/discshelf/collection-set-discs.jpg" alt="The discs in the set, numbered and listed" loading="lazy" width="322" height="700" />
+        <figcaption>The set, and its eight films across four discs.</figcaption>
       </figure>
     </section>
 
